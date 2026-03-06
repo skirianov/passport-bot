@@ -1,0 +1,25 @@
+{
+  "name": "passport-bot",
+  "version": "0.1.0",
+  "description": "Telegram bot for monitoring Ukrainian passport appointment slots",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "passport",
+    "ukraine"
+  ],
+  "author": "Sergii Kirianov",
+  "license": "ISC",
+  "dependencies": {
+    "grammy": "^1.23.0",
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.1",
+    "dotenv": "^16.4.7"
+  }
+}

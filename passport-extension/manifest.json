@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Passport Slot Monitor",
+  "version": "0.1.0",
+  "description": "Monitors Ukrainian passport appointment slots",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "*://*.pasport.org.ua/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.pasport.org.ua/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "injected.js"
+      ],
+      "matches": [
+        "*://*.pasport.org.ua/*"
+      ]
+    }
+  ]
+}
